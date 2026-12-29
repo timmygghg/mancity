@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-Hant"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e8f3fa">
+  <title>曼城</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="map.css">
+</head>
+<body>
+<main>
+  <div id="map" aria-label="曼徹斯特互動地圖"></div>
+  <div class="wash"></div>
+  <!-- 浮動主選單 -->
+  <header>
+    <a href="index.html" class="brand glass"><img src="logo.png" alt=""><h1>曼城</h1></a>
+    <nav class="glass" aria-label="地圖分類">
+      <span id="lens"></span>
+      <button><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><path d="m16.5 7.5-3 6-6 3 3-6z"></path></svg>探索</button><button><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"></circle><path d="M12 7 17 11 15 16 9 16 7 11Z M12 7V3 M7 11 3 9 M17 11 21 9 M9 16 7 20 M15 16 17 20"></path></svg>足球</button><button><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M4 21V6l10-3v18m0-12h6v12M8 9h2m-2 4h2m-2 4h2"></path></svg>街區</button><button><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"></path><ellipse cx="6" cy="18" rx="3" ry="2.5"></ellipse><ellipse cx="17" cy="15" rx="3" ry="2.5"></ellipse></svg>人文</button><button><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v6q3 5 6 0V3M7 3v18M19 21V3q-5 3-4 11h4"></path></svg>美食</button>
+    </nav>
+    <button id="browse" class="glass" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"></path></svg>全站目錄</button>
+  </header>
+  <p id="offline" hidden="">底圖載入不完整。仍可選取地標、切換分類或瀏覽全站目錄。</p>
+  <aside class="controls" aria-label="地圖操作">
+    <div class="glass"><button id="theme" title="切換街道與衛星圖" aria-label="切換街道與衛星圖"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"></path></svg></button></div>
+    <div class="glass"><button id="plus" aria-label="放大" title="放大"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"></path></svg></button><button id="minus" aria-label="縮小" title="縮小"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"></path></svg></button></div>
+    <div class="glass"><button id="fit" title="回到全區" aria-label="回到全區"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8Z"></path></svg></button><a href="reference.html" title="參考資料與素材來源" aria-label="參考資料與素材來源"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6m0-10v.5"></path></svg></a></div>
+  </aside>
+  <!-- 地點照片和文章入口 -->
+  <section class="panel glass" aria-label="地點介紹">
+    <div class="photo"><img id="pic" alt=""><button id="close" title="收起介紹" aria-label="收起介紹"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      <div class="steps"><button id="prev" aria-label="上一站"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button><span id="num"></span><button id="next" aria-label="下一站"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button></div>
+    </div>
+    <div class="copy" aria-live="polite">
+      <div class="meta"><span id="en"></span></div>
+      <h2 id="name"></h2><p id="lead"></p>
+      <div class="actions"><a id="go"><span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></svg></a><button id="related">相關文章</button></div>
+    </div>
+  </section>
+  <button id="fold" class="glass"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 1 1 14 0q0 4-7 11-7-7-7-11"></path><circle cx="12" cy="10" r="2.5"></circle></svg>顯示介紹</button>
+  <dialog id="guide" class="glass">
+    <div class="dialogtop"><h2>全站目錄</h2><button aria-label="關閉目錄"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+    <div class="catalog"><section style="--tone:#155885"><h3>曼城俱樂部</h3><a href="city-history.html">天藍色的起點</a><a href="stadium.html">走進伊蒂哈德</a><a href="city-players.html">我的名人堂</a><a href="city-trophies.html">獎盃陳列室</a><a href="city-story.html">我為什麼支持曼城</a></section><section style="--tone:#9a2829"><h3>曼聯俱樂部</h3><a href="united-history.html">紅魔的起源</a><a href="old-trafford.html">夢劇場老特拉福德</a><a href="rivals.html">最討厭的人</a><a href="derby.html">曼徹斯特德比</a><a href="united-life.html">曼聯與在地生活</a></section><section style="--tone:#286145"><h3>在地球隊</h3><a href="stockport.html">Stockport County</a><a href="salford.html">Salford City</a><a href="fc-united.html">FC United of Manchester</a><a href="altrincham.html">Altrincham FC</a><a href="curzon.html">Curzon Ashton</a></section><section style="--tone:#974532"><h3>認識曼徹斯特</h3><a href="where.html">曼徹斯特在哪裡</a><a href="industry.html">從工業城市到今日</a><a href="landmarks.html">城市地標散步</a><a href="districts.html">街區漫遊</a><a href="tram.html">搭上電車逛曼城</a></section><section style="--tone:#67467f"><h3>人文故事</h3><a href="oasis.html">曼城之聲：Oasis 綠洲</a><a href="lowry.html">畫中的足球日：Lowry</a><a href="university.html">走進曼大</a><a href="chinatown.html">唐人街的新年</a><a href="bee.html">城市裡的工蜂</a></section><section style="--tone:#9a4026"><h3>曼城食光</h3><a href="sweets.html">曼徹斯特的甜點</a><a href="hotpot.html">英格蘭西北的家常味</a><a href="curry.html">多元文化餐桌</a><a href="market.html">市集與街頭小吃</a><a href="match-food.html">足球日吃什麼</a></section></div>
+    <a class="sources" href="reference.html">參考資料與素材來源 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+  </dialog>
+  <dialog id="near" class="glass">
+    <div class="dialogtop"><h2></h2><button aria-label="關閉相關文章"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+    <div id="chapters"></div>
+  </dialog>
+</main>
+<script src="leaflet.js"></script>
+<script src="places.js"></script>
+<script src="map.js"></script>
+
+</body></html>
